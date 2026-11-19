@@ -1,38 +1,48 @@
 .text-toolbar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 0 0;
+  gap: 10px;
+  padding: 12px 0 0;
 }
 .text-toolbar-fields {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: end;
   gap: 10px 8px;
 }
 .text-link-popover label,
-.inspector .text-toolbar-fields label {
+.inspector .text-toolbar-fields label,
+.text-style-field {
   margin: 0;
   display: flex;
   flex-direction: column;
   gap: 5px;
   font-size: 11px;
-  color: #62677c;
+  font-weight: 500;
+  color: #6e6a80;
+}
+.text-field-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6e6a80;
+  line-height: 1.3;
 }
 .text-toolbar-fields :is(input, select) {
   width: 100%;
   min-width: 0;
 }
-/* Direct children only: the shared link popover sits in this row but keeps its own sizing. */
-.text-toolbar-fields > label :is(input, select),
-.text-toolbar-fields > .token-field > label :is(input, select),
-.text-toolbar-fields > button {
-  padding: 4px 8px;
+.text-toolbar-fields > label :is(input, select):not([type="color"]),
+.text-toolbar-fields > .token-field > label :is(input, select) {
+  padding: 0 10px;
   line-height: normal;
-  height: 30px;
-  min-height: 30px;
+  height: 32px;
+  min-height: 32px;
   margin: 0;
   font-size: 12px;
+}
+.text-toolbar-fields > label select,
+.text-toolbar-fields > .token-field > label select {
+  padding-right: 26px;
 }
 .text-toolbar-fields > * {
   min-width: 0;
@@ -40,18 +50,100 @@
 .text-toolbar-fields > .text-font {
   grid-column: 1 / -1;
 }
-.text-toolbar-fields > :is(.text-size, .text-weight, .text-line-height, .text-alignment) {
-  grid-column: span 2;
+.text-color-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 9px 0 6px;
+  border: 1px solid #e7e5ef;
+  border-radius: 7px;
+  background: #f4f3f8;
+  cursor: pointer;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease;
 }
-
-.text-toolbar-fields > label > input[type="color"] {
-  width: 32px;
-  padding: 3px;
+.text-color-pill:hover {
+  background: #eeecf5;
+  border-color: #d8d4e6;
 }
-.text-toolbar-fields button[aria-pressed="true"] {
-  background: #eee8ff;
-  color: #7047eb;
-  border-color: #c9b9ff;
+.text-color-pill:focus-within {
+  background: #ffffff;
+  border-color: var(--accent);
+}
+.text-color-field[data-overridden="true"] .text-color-pill {
+  background: #f8f5ff;
+  border-color: #c2b0f6;
+}
+.text-color-pill input[type="color"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #1c163024;
+  cursor: pointer;
+}
+.text-color-pill input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.text-color-pill input[type="color"]::-webkit-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+.text-color-pill input[type="color"]::-moz-color-swatch {
+  border: 0;
+  border-radius: 4px;
+}
+.text-color-value {
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #211b31;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.text-style-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.35fr;
+  align-items: stretch;
+  gap: 2px;
+  height: 32px;
+  padding: 2px;
+  border: 1px solid #e7e5ef;
+  border-radius: 7px;
+  background: #f2f1f7;
+}
+.text-style-group > button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+  color: #4f4b63;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.text-style-group > button:hover:not(:disabled):not([aria-pressed="true"]) {
+  background: #ffffff99;
+  color: #211b31;
+  box-shadow: none;
+}
+.text-style-group > button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--accent);
+  box-shadow:
+    0 1px 2px #1c163016,
+    0 0 0 1px #1c16300a;
 }
 .text-toolbar-footer {
   display: flex;

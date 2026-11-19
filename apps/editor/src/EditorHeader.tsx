@@ -3,6 +3,7 @@ import { useId, useRef, useState } from 'react'
 import { Brand, type Role, SignUpLink } from './App.js'
 import { embed, useConfig } from './api.js'
 import { type Connection, connectionLabel, siteMcpUrl } from './ConnectPanel.js'
+import { actionTone, saveIndicator } from './chrome.js'
 import { EditorIcon } from './EditorIcon.js'
 import { Menu, type MenuPoint, menuPoint } from './Menu.js'
 import { placePopover } from './popover.js'
@@ -72,6 +73,7 @@ export function EditorHeader({
   const unconnected = !config?.authentication && connections?.length === 0
   // Spike: inside a host the chat is the way back, to the AI apps and to publishing.
   const embedded = !!embed
+  const indicator = saveIndicator({ role, conflict, error, busy, dirty, saved, notice })
   return (
     <header className="editor-header">
       {!embedded && (
@@ -178,22 +180,8 @@ export function EditorHeader({
           </ol>
         </div>
       </div>
-      <span
-        className="save-state"
-        role="status"
-        data-state={conflict || error ? 'error' : busy || dirty ? 'pending' : 'saved'}
-      >
-        {role === 'viewer'
-          ? 'View only'
-          : conflict
-            ? 'Changes paused'
-            : error
-              ? 'Could not save'
-              : busy
-                ? 'Saving…'
-                : dirty
-                  ? 'Changes pending…'
-                  : notice || (saved ? 'All changes saved' : 'Saved')}
+      <span className="save-state" role="status" data-state={indicator.state}>
+        {indicator.label}
       </span>
       <button
         type="button"
@@ -201,14 +189,14 @@ export function EditorHeader({
         disabled={busy}
         aria-label="Reload site"
         title="Reload site"
-        className="reload-button"
+        className={`reload-button ${actionTone('ghost')}`}
       >
         <EditorIcon name="reload" />
       </button>
       {role !== 'viewer' && !embedded && !config?.brand && (
         <button
           type="button"
-          className="connect-trigger"
+          className={`connect-trigger ${actionTone('accent-soft')}`}
           data-state={connection.state}
           onClick={() => connect()}
         >
@@ -218,7 +206,7 @@ export function EditorHeader({
       )}
       {role !== 'viewer' && !embedded && !config?.brand && show && (
         <a
-          className="open-claude"
+          className={`open-claude ${actionTone('secondary')}`}
           href={`https://claude.ai/new?q=${encodeURIComponent(show)}`}
           target="_blank"
           rel="noopener"
@@ -235,7 +223,7 @@ export function EditorHeader({
       {publishes && !embedded && (
         <button
           type="button"
-          className="publish-trigger publish-action"
+          className={`publish-trigger publish-action ${actionTone('primary')}`}
           disabled={!snapshot || busy || conflict || uploadingImage}
           onClick={async () => {
             if (!(await session.flushPending())) {

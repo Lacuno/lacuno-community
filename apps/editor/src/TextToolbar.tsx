@@ -1,5 +1,6 @@
 import type { CssValue, Document } from '@lacuno/schema'
 import type { ReactNode } from 'react'
+import { alignmentLabel, colorSwatchHex } from './chrome.js'
 import { pickerHex } from './colors.js'
 import { fontChoices, weightName } from './fonts.js'
 import { LinkTarget, type LinkValue } from './LinkTarget.js'
@@ -42,6 +43,8 @@ export function TextToolbar({
 }) {
   const bold = Number(values['font-weight'] || placeholders['font-weight']) >= 600
   const italic = (values['font-style'] || placeholders['font-style']) === 'italic'
+  const colorHex = pickerHex(values.color || placeholders.color || '', '#000000')
+  const colorReadout = colorSwatchHex(values.color || placeholders.color || '', '#000000')
   const fonts = fontChoices(doc)
   // Without a value of its own a field shows what it inherits; the canvas value is then that.
   const inherited = (property: string, name = (value: string) => value) =>
@@ -134,50 +137,6 @@ export function TextToolbar({
             </select>
           </label>,
         )}
-        <button
-          type="button"
-          aria-label="Bold"
-          data-overridden={overridden?.('font-weight')}
-          aria-pressed={bold}
-          disabled={disabled}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => change('font-weight', bold ? '400' : '700')}
-        >
-          <strong>B</strong>
-        </button>
-        <button
-          type="button"
-          aria-label="Italic"
-          data-overridden={overridden?.('font-style')}
-          aria-pressed={italic}
-          disabled={disabled}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => change('font-style', italic ? 'normal' : 'italic')}
-        >
-          <em>I</em>
-        </button>
-        <label>
-          Color
-          <input
-            type="color"
-            aria-label="Text color"
-            data-overridden={overridden?.('color')}
-            disabled={disabled}
-            value={pickerHex(values.color || placeholders.color || '', '#000000')}
-            onChange={(event) => change('color', event.target.value)}
-          />
-        </label>
-        <LinkTarget
-          doc={doc}
-          label="Link"
-          disabled={disabled || linkDisabled}
-          current={{
-            pageId: typeof currentLink?.pageId === 'string' ? currentLink.pageId : undefined,
-            href: typeof currentLink?.href === 'string' ? currentLink.href : undefined,
-          }}
-          apply={link}
-          remove={() => link(null)}
-        />
         <label className="text-alignment" title="Applies to the whole text block">
           Alignment
           <select
@@ -187,9 +146,11 @@ export function TextToolbar({
             value={values['text-align'] ?? ''}
             onChange={(event) => change('text-align', event.target.value)}
           >
-            <option value="">{inherited('text-align')}</option>
+            <option value="">{inherited('text-align', alignmentLabel)}</option>
             {['start', 'left', 'center', 'right', 'justify'].map((value) => (
-              <option key={value}>{value}</option>
+              <option key={value} value={value}>
+                {alignmentLabel(value)}
+              </option>
             ))}
           </select>
         </label>
@@ -209,6 +170,62 @@ export function TextToolbar({
             />
           </label>,
         )}
+        <label className="text-color-field" data-overridden={overridden?.('color')}>
+          Color
+          <span className="text-color-pill">
+            <input
+              type="color"
+              aria-label="Text color"
+              data-overridden={overridden?.('color')}
+              disabled={disabled}
+              value={colorHex}
+              onChange={(event) => change('color', event.target.value)}
+            />
+            <span className="text-color-value" aria-hidden="true">
+              {colorReadout}
+            </span>
+          </span>
+        </label>
+        <div className="text-style-field">
+          <span className="text-field-label" aria-hidden="true">
+            Style
+          </span>
+          <div className="text-style-group">
+            <button
+              type="button"
+              aria-label="Bold"
+              data-overridden={overridden?.('font-weight')}
+              aria-pressed={bold}
+              disabled={disabled}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => change('font-weight', bold ? '400' : '700')}
+            >
+              <strong>B</strong>
+            </button>
+            <button
+              type="button"
+              aria-label="Italic"
+              data-overridden={overridden?.('font-style')}
+              aria-pressed={italic}
+              disabled={disabled}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => change('font-style', italic ? 'normal' : 'italic')}
+            >
+              <em>I</em>
+            </button>
+            <LinkTarget
+              doc={doc}
+              label="Link"
+              disabled={disabled || linkDisabled}
+              current={{
+                pageId: typeof currentLink?.pageId === 'string' ? currentLink.pageId : undefined,
+                href: typeof currentLink?.href === 'string' ? currentLink.href : undefined,
+              }}
+              apply={link}
+              remove={() => link(null)}
+            />
+          </div>
+        </div>
       </div>
       {!compact && (
         <div className="text-toolbar-footer">

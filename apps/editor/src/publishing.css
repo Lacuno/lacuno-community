@@ -2,13 +2,17 @@
   width: min(660px, calc(100vw - 40px));
   max-height: calc(100vh - 64px);
   overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  color: #303342;
+  border: 1px solid #e4e1ef;
+  border-radius: 16px;
+  padding: 26px;
+  color: #211b31;
+  box-shadow:
+    0 24px 64px #1d153830,
+    0 4px 16px #1d153814;
 }
 .publish-dialog::backdrop {
-  background: #25263355;
+  background: #1d163366;
+  backdrop-filter: blur(4px);
 }
 .publish-dialog header,
 .publish-summary,
@@ -24,44 +28,65 @@
 }
 .publish-dialog h2 {
   font-size: 20px;
-  margin: 0 0 8px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin: 0 0 6px;
 }
 .publish-dialog p {
-  font-size: 12px;
+  font-size: 12.5px;
+  color: #6b677c;
 }
 .publish-summary {
-  margin: 20px 0 12px;
-  padding: 16px;
-  border-radius: 8px;
-  background: #f5f2fc;
+  margin: 20px 0 14px;
+  padding: 18px;
+  border: 1px solid #e5defa;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #f8f5ff 0%, #f1ebff 100%);
 }
 .publish-summary p {
   margin: 4px 0 0;
 }
 .publish-action {
-  background: var(--accent);
+  background: linear-gradient(180deg, #7d56f6 0%, #683de4 100%);
   color: white;
-  border-color: var(--accent);
+  border-color: #6237df;
+  box-shadow:
+    inset 0 1px 0 #ffffff38,
+    0 1px 2px #20154024,
+    0 5px 14px #7047eb29;
 }
 .publish-action:hover:not(:disabled) {
-  background: #5a32cf;
+  background: linear-gradient(180deg, #744cf0 0%, #5c31dc 100%);
+  border-color: #562cd4;
+  color: white;
+  box-shadow:
+    inset 0 1px 0 #ffffff42,
+    0 2px 4px #2015402b,
+    0 7px 18px #7047eb36;
 }
 .editor-header .publish-trigger {
-  padding: 7px 14px;
+  padding: 0 15px;
   font-size: 12px;
 }
 .signup-link {
-  display: inline-block;
-  padding: 7px 14px;
-  border-radius: 6px;
-  background: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid #6237df;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #7d56f6 0%, #683de4 100%);
   color: white;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 650;
   text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 #ffffff38,
+    0 1px 2px #20154024,
+    0 4px 12px #7047eb26;
 }
 .signup-link:hover {
-  background: #5a32cf;
+  background: linear-gradient(180deg, #744cf0 0%, #5c31dc 100%);
 }
 .release-heading {
   margin-top: 24px;

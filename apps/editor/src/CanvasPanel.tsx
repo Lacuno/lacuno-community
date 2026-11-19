@@ -5,6 +5,7 @@ import { boundFieldLabel } from './binding.js'
 import { editingBreakpoint } from './breakpoints.js'
 import { Canvas, type LivePreview } from './Canvas.js'
 import type { CmsView } from './CollectionManager.js'
+import { VIEWPORT_PRESETS } from './chrome.js'
 import { entryTitle } from './cms.js'
 import { colorLabel, colorPreview, projectColors } from './colors.js'
 import { componentUsage } from './components.js'
@@ -161,24 +162,18 @@ export function CanvasPanel({
             </div>
           )}
           <fieldset className="viewport-switch" aria-label="Canvas width">
-            {[
-              [1100, 'Desktop'],
-              [768, 'Tablet'],
-              [390, 'Mobile'],
-            ].map(([size, label]) => (
+            {VIEWPORT_PRESETS.map(({ width: size, label, icon }) => (
               <button
                 type="button"
                 key={size}
-                aria-label={String(label)}
-                title={String(label)}
+                aria-label={label}
+                title={label}
                 className={width === size ? 'active' : ''}
                 onClick={() => {
-                  if (width !== Number(size)) void leave(() => setWidth(Number(size)))
+                  if (width !== size) void leave(() => setWidth(size))
                 }}
               >
-                <EditorIcon
-                  name={label === 'Desktop' ? 'desktop' : label === 'Tablet' ? 'tablet' : 'mobile'}
-                />
+                <EditorIcon name={icon} />
               </button>
             ))}
           </fieldset>
