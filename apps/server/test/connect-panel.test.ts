@@ -120,4 +120,10 @@ it('offers a gateway’s one address for all sites first, above the site’s own
   expect(decodeURIComponent((await add.getAttribute('href'))!)).toBe(prefill(mcp))
   expect(await add.getAttribute('target')).toBe('_blank')
   expect(await add.getAttribute('aria-disabled')).toBeNull()
+  // ChatGPT lists the Lacuno plugin in its directory, so its card links there, without the address.
+  await apps.filter({ hasText: 'ChatGPT' }).click()
+  expect(await card.getByRole('link', { name: 'Add to ChatGPT' }).getAttribute('href')).toBe(
+    'https://chatgpt.com/plugins/plugin_asdk_app_6ac4e7bc134c819187ef24138edf47c4',
+  )
+  expect(await card.getByText(mcp, { exact: false }).count()).toBe(0)
 })

@@ -15,6 +15,8 @@ export type ConnectApp = {
   /** The link, command or URL for the site's MCP URL. */
   build: (url: string) => string
   needsPublicAddress: boolean
+  /** The Lacuno plugin in the app's directory, which connects Lacuno Cloud's one address and brings the skills. */
+  listing?: string
   /** A config snippet that reaches the site from the designer's machine, for local instances. */
   bridge?: { how: string; build: (url: string) => string }
   /** A short line for when the action does not work. */
@@ -91,6 +93,7 @@ export const connectApps: ConnectApp[] = [
     registration: 'paste',
     build: pasted,
     needsPublicAddress: true,
+    listing: 'https://chatgpt.com/plugins/plugin_asdk_app_6ac4e7bc134c819187ef24138edf47c4',
     fallback: 'Web only, on Plus, Pro, Business, Enterprise or Edu.',
   },
   {

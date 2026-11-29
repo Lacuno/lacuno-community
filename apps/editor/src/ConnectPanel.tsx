@@ -258,6 +258,17 @@ function ConnectSteps({
         {managed}
       </div>
     )
+  // The app's directory installs the plugin, which holds the one address, in the app itself.
+  if (one && app.listing)
+    return (
+      <div className="connect-card">
+        <p>Open Lacuno in {app.name}'s plugin directory, install it and sign in.</p>
+        <a href={app.listing} target="_blank" rel="noopener" onClick={() => start(app)}>
+          Add to {app.name}
+        </a>
+        {managed}
+      </div>
+    )
   return (
     <div className="connect-card">
       <p>{app.how}</p>

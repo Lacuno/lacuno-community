@@ -258,8 +258,8 @@ are disabled on a localhost instance, and Claude Desktop offers a local bridge s
 Lacuno Cloud, where `/api/config` carries `mcp`, the one address for all of a user's sites, each
 app's card shows one thing: for an app with a terminal a one-line prompt to paste (its agent
 follows the guide at lacuno.io/install.md, installs the Lacuno plugin and signs the user in), for
-claude.ai, Claude Desktop and ChatGPT the one address; the site's own address stays to copy for any
-other client. Beside the button, **Open in Claude** opens a claude.ai chat asking to open the editor
+ChatGPT an **Add to ChatGPT** link to the Lacuno plugin in its directory, for claude.ai and Claude
+Desktop the one address; the site's own address stays to copy for any other client. Beside the button, **Open in Claude** opens a claude.ai chat asking to open the editor
 on the open page, by its id and the site's, at the MCP address Claude needs; on a self-hosted instance with no
 AI app connected yet it opens the panel with claude.ai chosen instead. The app then opens the
 editor's consent page, "Allow Claude Code to edit Acme?", and the header shows "Claude Code
